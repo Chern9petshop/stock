@@ -977,7 +977,7 @@ $('sysClear').addEventListener('click',async()=>{
 
 /* ---------- สินค้าชำรุด / สินค้าตีกลับ ---------- */
 const KD={
-  dmg:{label:'ชำรุด',head:'บันทึกสินค้าชำรุด',sub:'ของเสียจากกระสอบ / บนรถ · ต้องถ่ายรูปทุกครั้ง',why:['จากกระสอบ','บนรถ','อื่นๆ'],whyLabel:'สาเหตุ',add:'addDamage',list:'listDamage',del:'deleteDamage',pre:'D',sign:'−',photoLabel:'รูปความเสียหาย',note:'หมายเหตุ (ถ้ามี) เช่น ถุงขาด ซองรั่ว เปียกน้ำ'},
+  dmg:{label:'ชำรุด',head:'บันทึกสินค้าชำรุด',sub:'ต้องถ่ายรูปทุกครั้ง',why:['ชำรุด'],whyLabel:'สาเหตุ',add:'addDamage',list:'listDamage',del:'deleteDamage',pre:'D',sign:'−',photoLabel:'รูปความเสียหาย',note:'หมายเหตุ (ถ้ามี) เช่น ถุงขาด ซองรั่ว เปียกน้ำ'},
   ret:{label:'ตีกลับ',head:'รับเข้าสินค้าตีกลับ',sub:'พัสดุตีกลับจากลูกค้า/ขนส่ง · สแกนเลขคำสั่งซื้อหรือแทรค · ดึงรีพอตไปเพิ่มสต็อกใน BigSeller',why:['รับเข้า'],whyLabel:'',noPhoto:true,add:'addReturn',list:'listReturn',del:'deleteReturn',pre:'R',sign:'+',photoLabel:'รูปสินค้า/พัสดุที่ตีกลับ',note:'หมายเหตุ (ถ้ามี) เช่น ลูกค้าปฏิเสธรับ ที่อยู่ผิด'}
 };
 let dk='dmg';const lists={dmg:[],ret:[]};
