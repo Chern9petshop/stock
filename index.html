@@ -7,6 +7,7 @@
 <title>นับสต็อก Chern9</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<script>if(/[?&#]exp\b/.test(location.search+location.hash))document.documentElement.classList.add('exp')</script>
 <style>
 html,body{margin:0}
 [hidden]{display:none!important}
@@ -30,6 +31,19 @@ img{max-width:100%}
   --accent:#4FBF9A; --accent-ink:#04140E; --accent-soft:#173A30;
   --good:#4FBF9A; --warn:#F0A44B; --warn-soft:#3A2A12; --bad:#F27A70; --bad-soft:#3D1A17; --scan:#000; color-scheme:dark}
 *{box-sizing:border-box}
+/* โหมดวันหมดอายุ (?exp): ธีมสีส้ม */
+html.exp{--bad:#C2410C;--bad-soft:#FFE7D1;--bg:#FBF0E6;--sunk:#FDF6EF;--line:#EBD6C2;--accent:#C2410C;--accent-ink:#FFFFFF;--accent-soft:#FFE7D1;--dsave:#EA580C;--dsave-soft:#FFEDD5}
+@media (prefers-color-scheme:dark){html.exp:not([data-theme="light"]){--bad:#FB923C;--bad-soft:#3B2211;--bg:#17100A;--sunk:#1C140D;--line:#3B2A1C;--accent:#FB923C;--accent-ink:#1A0C03;--accent-soft:#3B2211;--dsave:#EA580C;--dsave-soft:#3B2211}}
+html.exp[data-theme="dark"]{--bad:#FB923C;--bad-soft:#3B2211;--bg:#17100A;--sunk:#1C140D;--line:#3B2A1C;--accent:#FB923C;--accent-ink:#1A0C03;--accent-soft:#3B2211;--dsave:#EA580C;--dsave-soft:#3B2211}
+html.exp .shotadd{border-color:var(--dsave);color:var(--dsave);background:var(--dsave-soft)}
+.shotlab{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:600;text-align:center;padding:2px}
+.shots.two{grid-template-columns:repeat(2,1fr)}
+.wtag.exp-ok{background:var(--accent-soft);color:var(--accent)}.wtag.exp-soon{background:var(--warn-soft);color:var(--warn)}.wtag.exp-out{background:#FDE2E0;color:#B42318}
+#expGate{position:fixed;inset:0;z-index:999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+#expGate .box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;width:min(360px,100%);display:flex;flex-direction:column;gap:12px;text-align:center}
+#expGate h1{margin:0;font-size:20px;color:var(--accent)}
+#expGate input{font:inherit;font-size:22px;padding:12px;text-align:center;letter-spacing:.4em;border:1px solid var(--line);border-radius:10px;background:var(--sunk);color:var(--ink)}
+#expGate button{font:inherit;font-weight:600;font-size:16px;padding:12px;border:0;border-radius:10px;background:var(--dsave);color:#fff}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
@@ -402,7 +416,8 @@ function baseUnit(p){return p.units[0].u}
 
 /* ---------- state ---------- */
 let wh=ls.get('stk_wh')||'CM', date=today();
-let counter=ls.get('stk_counter_'+today())||'';
+const ONLY_EXP=document.documentElement.classList.contains('exp');const CK=ONLY_EXP?'stk_ecounter_':'stk_counter_',PK=ONLY_EXP?'stk_eprev_':'stk_prev_';
+let counter=ls.get(CK+today())||'';
 let deviceId=ls.get('stk_dev');if(!deviceId){deviceId='d'+Math.random().toString(36).slice(2,10);ls.set('stk_dev',deviceId)}
 const sid=()=>wh+'_'+date;
 let mode='init'; // 'gas' | 'local'
@@ -526,8 +541,9 @@ function applyLink(bar,v){
 const STAFF=['ดิว','ดรีม','บูม','ป๊อด','บอล','แชมป์','ต้า','แม็ก','เก้','หลาว','สอง','ทุน','จ๋อมใหม่'];
 const ADMIN='แอดมิน',ADMIN_PIN='9999';
 const isAdmin=()=>curCounter()===ADMIN;
-let names=STAFF.slice();
-function setNames(list){names=STAFF.slice()}
+const STAFFL=ONLY_EXP?['แจม','เจือ','เฟิร์น']:STAFF;
+let names=STAFFL.slice();
+function setNames(list){names=STAFFL.slice()}
 async function rememberName(n){
   if(!n||names.includes(n))return;setNames([...names,n]);
 }
@@ -640,7 +656,7 @@ function openSheet(html){$('sheetBody').innerHTML='<div class="grab"></div>'+htm
 function closeSheet(){if(sheetState&&sheetState.forced)return;$('sheet').hidden=true;$('scrim').hidden=true;sheetState=null;if(fromScanner&&!$('scanner').hidden)resumeScan();else fromScanner=false}
 function openProduct(p,ui,opts={}){
   if(needName())return;
-  if((tab==='dmg'||tab==='ret')&&!opts.edit){openDamage(p,ui,opts);return}
+  if((KD[tab])&&!opts.edit){openDamage(p,ui,opts);return}
   sheetState={p,ui:ui||0,q:opts.q!==undefined?opts.q:1,edit:opts.edit||null,bar:opts.bar||'',op:'add'};
   drawProduct();
   setTimeout(()=>{const i=$('qtyIn');if(i){i.focus();i.select()}},60);
@@ -692,7 +708,7 @@ function saveEntry(){
   const viaScan=fromScanner;$('q').value='';renderResults();closeSheet();if(!viaScan)focusSearch();
 }
 /* หลังบันทึก กลับไปที่ช่องค้นหา พร้อมพิมพ์/ยิงบาร์โค้ดตัวต่อไปทันที */
-function focusSearch(){const el=$(tab==='dmg'||tab==='ret'?'dq':'q');if(!el)return;try{el.focus({preventScroll:true});el.select()}catch(e){}try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
+function focusSearch(){const el=$(KD[tab]?'dq':'q');if(!el)return;try{el.focus({preventScroll:true});el.select()}catch(e){}try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}
 function openUnknown(bar){
   sheetState={unknown:bar,pick:null,ui:-1};
   openSheet('<div><div class="pname" id="sheetTitle">ไม่พบบาร์โค้ดนี้</div><div class="pmeta"><span class="mono">'+esc(bar)+'</span></div></div>'+
@@ -978,9 +994,19 @@ $('sysClear').addEventListener('click',async()=>{
 /* ---------- สินค้าชำรุด / สินค้าตีกลับ ---------- */
 const KD={
   dmg:{label:'ชำรุด',head:'บันทึกสินค้าชำรุด',sub:'ต้องถ่ายรูปทุกครั้ง',why:['ชำรุด'],whyLabel:'สาเหตุ',add:'addDamage',list:'listDamage',del:'deleteDamage',pre:'D',sign:'−',photoLabel:'รูปความเสียหาย',note:'หมายเหตุ (ถ้ามี) เช่น ถุงขาด ซองรั่ว เปียกน้ำ'},
-  ret:{label:'ตีกลับ',head:'รับเข้าสินค้าตีกลับ',sub:'พัสดุตีกลับจากลูกค้า/ขนส่ง · สแกนเลขคำสั่งซื้อหรือแทรค · ดึงรีพอตไปเพิ่มสต็อกใน BigSeller',why:['รับเข้า'],whyLabel:'',noPhoto:true,add:'addReturn',list:'listReturn',del:'deleteReturn',pre:'R',sign:'+',photoLabel:'รูปสินค้า/พัสดุที่ตีกลับ',note:'หมายเหตุ (ถ้ามี) เช่น ลูกค้าปฏิเสธรับ ที่อยู่ผิด'}
+  ret:{label:'ตีกลับ',head:'รับเข้าสินค้าตีกลับ',sub:'พัสดุตีกลับจากลูกค้า/ขนส่ง · สแกนเลขคำสั่งซื้อหรือแทรค · ดึงรีพอตไปเพิ่มสต็อกใน BigSeller',why:['รับเข้า'],whyLabel:'',noPhoto:true,add:'addReturn',list:'listReturn',del:'deleteReturn',pre:'R',sign:'+',photoLabel:'รูปสินค้า/พัสดุที่ตีกลับ',note:'หมายเหตุ (ถ้ามี) เช่น ลูกค้าปฏิเสธรับ ที่อยู่ผิด'},
+  exp:{label:'วันหมดอายุ',head:'บันทึกวันหมดอายุสินค้า',sub:'ถ่ายรูปด้านหน้า + ด้านหลัง (ให้เห็นวันหมดอายุ) ทุกครั้ง',why:[],whyLabel:'วันหมดอายุ',exp:true,add:'addExpiry',list:'listExpiry',del:'deleteExpiry',pre:'E',sign:'',photoLabel:'รูปสินค้า',note:'หมายเหตุ (ถ้ามี) เช่น เลขล็อต ตำแหน่งที่วาง'}
 };
-let dk='dmg';const noWhy=()=>dk==='ret'||KD[dk].why.length<2;const lists={dmg:[],ret:[]};
+let dk='dmg';const noWhy=()=>dk==='ret'||(!KD[dk].exp&&KD[dk].why.length<2);const lists={dmg:[],ret:[],exp:[]};
+const ISOD=/^\d{4}-\d{2}-\d{2}$/;
+function fmtD(v){v=String(v||'');return ISOD.test(v)?v.slice(8,10)+'/'+v.slice(5,7)+'/'+v.slice(0,4):v}
+function dispWhy(k){return KD[dk]&&KD[dk].exp?fmtD(k):k}
+function daysTo(v){if(!ISOD.test(String(v||'')))return null;return Math.round((new Date(v+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5)}
+function expTag(v){const d=daysTo(v);if(d==null)return '<span class="wtag">'+esc(v||'ไม่มีวันหมดอายุ')+'</span>';
+  const cls=d<0?'exp-out':d<=90?'exp-soon':'exp-ok';const tx=d<0?'หมดแล้ว '+(-d)+' วัน':d===0?'หมดวันนี้':'อีก '+d+' วัน';
+  return '<span class="wtag '+cls+'">หมด '+fmtD(v)+' · '+tx+'</span>'}
+function whyTag(r){return noWhy()?'':KD[dk].exp?expTag(r.why):'<span class="wtag">'+esc(r.why)+'</span>'}
+function needPhoto(s){const K=KD[s.kind];return K.exp?!(s.photos[0]&&s.photos[1]):(!K.noPhoto&&!s.photos.length)}
 let dDay='';
 function setDay(v){if(!v)return;if(v>today())v=today();if(v===today()){dRange='today';dDay=''}else{dRange='day';dDay=v}loadDmg()}
 let dmgList=lists.dmg,dRange='today',dScope='wh',dView='list',dLoading=false,dErr='';
@@ -992,13 +1018,14 @@ try{lastCo=JSON.parse(ls.get('stk_co')||'{}')||{}}catch(e){lastCo={}}
 const NOCO='ไม่ระบุบริษัท';
 function coOf(c){return ((typeof COMPANY!=='undefined')&&COMPANY[c])||lastCo[c]||''}
 function recCo(r){return r.co||coOf(r.c)||NOCO}
-function knownCos(){const s=new Set();if((typeof COMPANY!=='undefined'))Object.values(COMPANY).forEach(v=>v&&s.add(v));Object.values(lastCo).forEach(v=>v&&s.add(v));['dmg','ret'].forEach(k=>lists[k].forEach(r=>r.co&&s.add(r.co)));return [...s].sort((a,b)=>a.localeCompare(b,'th'))}
+function knownCos(){const s=new Set();if((typeof COMPANY!=='undefined'))Object.values(COMPANY).forEach(v=>v&&s.add(v));Object.values(lastCo).forEach(v=>v&&s.add(v));['dmg','ret','exp'].forEach(k=>lists[k].forEach(r=>r.co&&s.add(r.co)));return [...s].sort((a,b)=>a.localeCompare(b,'th'))}
 function openDamage(p,ui,opts={}){
   const K=KD[dk];
   if(mode!=='gas'){toast('บันทึก'+K.label+'ได้เมื่อต่อเน็ตและเปิดผ่านลิงก์เว็บเท่านั้น');return}
   const ord=dk==='ret'&&Date.now()-lastOrd.t<30*60000?lastOrd.v:'';
   sheetState={dmg:true,kind:dk,p,ui:ui||0,q:1,why:(ls.get('stk_why_'+dk)||K.why[0]),note:'',photos:[],bar:opts.bar||'',busy:false,ord,co:coOf(p.c),day:date};
-  if(!K.why.includes(sheetState.why))sheetState.why=K.why[0];
+  if(K.exp){sheetState.why='';sheetState.photos=[null,null];sheetState.slot=0}
+  else if(!K.why.includes(sheetState.why))sheetState.why=K.why[0];
   drawDamage();
 }
 function drawDamage(){
@@ -1008,19 +1035,21 @@ function drawDamage(){
     (isAdmin()?'<div class="hint" style="margin:0">🔒 วันที่ของรายการนี้ (เฉพาะแอดมิน)</div><input id="dDay" class="field" type="date" max="'+today()+'" value="'+esc(s.day||date)+'" style="background:var(--surface);font-size:16px;padding:10px;width:100%">':'')+
     (s.kind==='ret'?'<div class="hint" style="margin:0">เลขคำสั่งซื้อ / เลขแทรค</div><div class="searchbar"><input id="dOrd" class="field" placeholder="สแกนหรือพิมพ์เลขคำสั่งซื้อ/แทรค" value="'+esc(s.ord)+'" autocomplete="off" style="font-size:16px;padding:11px"><button class="scanbtn" id="ordScan" type="button" aria-label="สแกนเลขคำสั่งซื้อ">'+scanSvg+'สแกน</button></div>':'')+
     '<div class="hint" style="margin:0">บริษัทของสินค้า</div><input id="dCo" class="field" list="coList" placeholder="เช่น บลูฟาโล่ เพ็ทแคร์" value="'+esc(s.co)+'" autocomplete="off" style="background:var(--surface);font-size:16px;padding:11px;width:100%"><datalist id="coList">'+knownCos().map(c=>'<option value="'+esc(c)+'">').join('')+'</datalist>'+
+    (K.exp?'<div class="hint" style="margin:0"><b>วันหมดอายุ</b> (ดูจากฉลากด้านหลัง)</div><input id="dExp" class="field" type="date" value="'+esc(s.why)+'" style="background:var(--surface);font-size:18px;padding:10px;width:100%">':'')+
     (K.why.length<2?'':'<div class="hint" style="margin:0">'+K.whyLabel+'</div><div class="why" role="group" aria-label="'+K.whyLabel+'" style="grid-template-columns:repeat('+K.why.length+',1fr)">'+K.why.map(w=>'<button type="button" data-why="'+esc(w)+'" aria-pressed="'+(s.why===w)+'">'+esc(w)+'</button>').join('')+'</div>')+
     '<div class="units" role="group" aria-label="หน่วย">'+p.units.map((x,i)=>'<button class="unit" type="button" data-dui="'+i+'" aria-pressed="'+(i===s.ui)+'"><b>'+esc(x.u)+'</b><span>'+(x.f>1?'= '+fmt(x.f)+' '+esc(bu):'หน่วยเล็กสุด')+'</span></button>').join('')+'</div>'+
     '<div class="stepper"><button type="button" id="qMinus" aria-label="ลด">−</button><input id="qtyIn" type="number" inputmode="decimal" min="0" step="any" value="'+s.q+'" aria-label="จำนวน"><button type="button" id="qPlus" aria-label="เพิ่ม">+</button></div>'+
     '<div class="conv" id="conv"></div>'+
-    (K.noPhoto?'':'<div class="hint" style="margin:0">'+K.photoLabel+' (ต้องมีอย่างน้อย 1 รูป สูงสุด 6 รูป)</div>'+
+    (K.noPhoto?'':K.exp?'<div class="hint" style="margin:0">ถ่ายรูป 2 ด้าน: ด้านหน้า และด้านหลังให้เห็นวันหมดอายุชัด ๆ</div><div class="shots two" id="shots"></div>':'<div class="hint" style="margin:0">'+K.photoLabel+' (ต้องมีอย่างน้อย 1 รูป สูงสุด 6 รูป)</div>'+
     '<div class="shots" id="shots"></div>')+
     '<input id="dNote" class="field" placeholder="'+esc(K.note)+'" value="'+esc(s.note)+'" style="background:var(--surface);font-size:16px;padding:11px;width:100%">'+
-    '<button class="save" id="dSave" type="button" style="background:var(--bad);border-color:var(--bad)"></button>'+
+    '<button class="save" id="dSave" type="button" style="background:var(--dsave,var(--bad));border-color:var(--dsave,var(--bad))"></button>'+
     '<div class="btnrow"><button class="btn" id="cancelBtn" type="button">ยกเลิก</button></div>');
   drawShots();dmgConv();
 }
 function drawShots(){
   const s=sheetState;if(!s||!s.dmg)return;if(!$('shots')){dmgConv();return}
+  if(KD[s.kind].exp){$('shots').innerHTML=['ด้านหน้า','ด้านหลัง (วันหมดอายุ)'].map((lb,i)=>{const ph=s.photos[i];return ph?'<div class="shot"><img src="'+ph.url+'" alt="รูป'+lb+'"><button type="button" data-rmph="'+i+'" aria-label="ลบรูป'+lb+'">×</button><span class="shotlab">'+lb+'</span></div>':'<label class="shotadd" for="dmgCam" data-slot="'+i+'">'+camSvg+'ถ่าย'+lb+'</label>'}).join('');dmgConv();return}
   $('shots').innerHTML=s.photos.map((ph,i)=>'<div class="shot"><img src="'+ph.url+'" alt="รูปที่ '+(i+1)+'"><button type="button" data-rmph="'+i+'" aria-label="ลบรูป">×</button></div>').join('')+
     (s.photos.length<6?'<label class="shotadd" for="dmgCam">'+camSvg+'ถ่ายรูป</label>'+(s.photos.length?'':'<label class="shotadd alt" for="dmgGal">เลือกจาก<br>คลังรูป</label>'):'');
   dmgConv();
@@ -1028,15 +1057,17 @@ function drawShots(){
 function dmgConv(){
   const s=sheetState;if(!s||!s.dmg)return;const K=KD[s.kind];const u=s.p.units[s.ui];const q=parseFloat(($('qtyIn')||{}).value)||0;s.q=q;
   const bu=baseUnit(s.p);
+  if(K.exp){$('conv').innerHTML='จำนวน <b>'+fmt(q)+' '+esc(u.u)+'</b>'+(u.f>1?' (= <b>'+fmt(q*u.f)+'</b> '+esc(bu)+')':'')+(s.why?' · '+expTag(s.why):'');}else
   $('conv').innerHTML=K.label+' <b>'+fmt(q)+' '+esc(u.u)+'</b>'+(u.f>1?' (= <b>'+fmt(q*u.f)+'</b> '+esc(bu)+')':'')+' · คลัง'+esc(WH[wh]);
   const b=$('dSave');if(!b)return;
   const needOrd=s.kind==='ret'&&!String(s.ord||'').trim();
-  const needPh=!K.noPhoto&&!s.photos.length;
-  b.disabled=s.busy||!(q>0)||needPh||needOrd;
-  b.textContent=s.busy?(K.noPhoto?'กำลังบันทึก…':'กำลังอัปโหลดรูป…'):(needOrd?'ใส่เลขคำสั่งซื้อ/แทรคก่อน':(needPh?'ถ่ายรูปก่อนบันทึก':(s.kind==='ret'?'รับเข้า':'บันทึก'+K.label)+' '+K.sign+fmt(q)+' '+u.u));
+  const needPh=needPhoto(s);const needExp=!!K.exp&&!ISOD.test(s.why||'');
+  b.disabled=s.busy||!(q>0)||needPh||needOrd||needExp;
+  b.textContent=s.busy?(K.noPhoto?'กำลังบันทึก…':'กำลังอัปโหลดรูป…'):(needOrd?'ใส่เลขคำสั่งซื้อ/แทรคก่อน':needExp?'ใส่วันหมดอายุก่อน':(needPh?(K.exp?'ถ่ายรูปด้านหน้า-หลังให้ครบก่อน':'ถ่ายรูปก่อนบันทึก'):(s.kind==='ret'?'รับเข้า':'บันทึก'+K.label)+' '+K.sign+fmt(q)+' '+u.u));
 }
 async function addShots(files){
   const s=sheetState;if(!s||!s.dmg)return;
+  if(KD[s.kind].exp){let i=s.slot;if(i==null||s.photos[i])i=s.photos[0]?1:0;try{const b64=await shrink(files[0],1400,0.8);s.photos[i]={b64,url:'data:image/jpeg;base64,'+b64}}catch(e){toast('อ่านรูปไม่ได้ ลองถ่ายใหม่')}s.slot=null;drawShots();return}
   for(const f of files){if(s.photos.length>=6)break;
     try{const b64=await shrink(f,1024,0.72);s.photos.push({b64,url:'data:image/jpeg;base64,'+b64})}catch(e){toast('อ่านรูปไม่ได้ ลองถ่ายใหม่')}}
   drawShots();
@@ -1045,23 +1076,25 @@ async function addShots(files){
 function dmgClick(t){
   const s=sheetState;
   if(t.closest('#cancelBtn')){if(!s.busy)closeSheet();return}
+  const sl=t.closest('[data-slot]');if(sl)s.slot=+sl.dataset.slot;
   if(t.closest('#ordScan')){
     const saved=s;const back=()=>{sheetState=saved;drawDamage()};
     scanTarget=code=>{saved.ord=String(code).trim();back();toast('เลขคำสั่งซื้อ/แทรค: '+saved.ord)};scanTarget.cancel=back;
     fromScanner=false;$('sheet').hidden=true;$('scrim').hidden=true;zLive=null;openScanner();$('scanMsg').textContent='เล็งบาร์โค้ด/QR บนใบปะหน้าพัสดุ';return}
   const w=t.closest('[data-why]');if(w){s.why=w.dataset.why;ls.set('stk_why_'+s.kind,s.why);document.querySelectorAll('[data-why]').forEach(x=>x.setAttribute('aria-pressed',x===w));return}
   const u=t.closest('[data-dui]');if(u){s.ui=+u.dataset.dui;document.querySelectorAll('[data-dui]').forEach(x=>x.setAttribute('aria-pressed',x===u));dmgConv();return}
-  const rm=t.closest('[data-rmph]');if(rm){s.photos.splice(+rm.dataset.rmph,1);drawShots();return}
+  const rm=t.closest('[data-rmph]');if(rm){if(KD[s.kind].exp)s.photos[+rm.dataset.rmph]=null;else s.photos.splice(+rm.dataset.rmph,1);drawShots();return}
   if(t.closest('#qMinus')){const i=$('qtyIn');i.value=Math.max(0,(parseFloat(i.value)||0)-1);dmgConv();return}
   if(t.closest('#qPlus')){const i=$('qtyIn');i.value=(parseFloat(i.value)||0)+1;dmgConv();return}
   if(t.closest('#dSave'))saveDamage();
 }
 function dmgInput(e){const s=sheetState;const id=e.target.id;
-  if(id==='qtyIn')dmgConv();if(id==='dNote')s.note=e.target.value;if(id==='dCo')s.co=e.target.value;if(id==='dDay')s.day=e.target.value;if(id==='dOrd'){s.ord=e.target.value;dmgConv()}}
+  if(id==='qtyIn')dmgConv();if(id==='dNote')s.note=e.target.value;if(id==='dCo')s.co=e.target.value;if(id==='dDay')s.day=e.target.value;if(id==='dExp'){s.why=e.target.value;dmgConv()}if(id==='dOrd'){s.ord=e.target.value;dmgConv()}}
 async function saveDamage(){
   const s=sheetState;if(!s||!s.dmg||s.busy)return;const K=KD[s.kind];
   if(!whChosen()||!curCounter()){needName();return}
-  const u=s.p.units[s.ui];const q=s.q;if(!(q>0)||(!K.noPhoto&&!s.photos.length))return;
+  const u=s.p.units[s.ui];const q=s.q;if(!(q>0)||needPhoto(s))return;
+  if(K.exp&&!ISOD.test(s.why||''))return;
   if(s.kind==='ret'&&!String(s.ord||'').trim())return;
   const co=String(s.co||'').trim();
   let rday=date;if(isAdmin()&&/^\d{4}-\d{2}-\d{2}$/.test(s.day||'')&&s.day<=today())rday=s.day;
@@ -1070,8 +1103,8 @@ async function saveDamage(){
   if(s.kind==='dmg'&&rday===date)damage[rec.c]=(damage[rec.c]||0)+rec.base;
   if(co&&!((typeof COMPANY!=='undefined')&&COMPANY[rec.c])){lastCo[rec.c]=co;ls.set('stk_co',JSON.stringify(lastCo))}
   if(s.kind==='ret')lastOrd={v:rec.ord,t:Date.now()};
-  outbox.push({kind:s.kind,rec,photos:s.photos.map(x=>x.b64)});saveOutbox();
-  {const v=mlogGet();v.unshift({i:rec.i,t:rec.t,c:rec.c,nm:rec.nm,q:rec.q,u:rec.u,st:'wait'});mlogSet(v);paintMine()}
+  outbox.push({kind:s.kind,rec,photos:s.photos.filter(Boolean).map(x=>x.b64)});saveOutbox();
+  {const v=mlogGet();v.unshift({i:rec.i,t:rec.t,c:rec.c,nm:rec.nm,q:rec.q,u:rec.u,st:'wait',k:s.kind});mlogSet(v);paintMine()}
   lists[s.kind].unshift(rec);closeSheetQuiet();
   try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
   toast('บันทึก'+K.label+' '+K.sign+fmt(q)+' '+u.u+' แล้ว');$('dq').value='';renderDResults();renderDmg();if(!fromScanner)focusSearch();
@@ -1089,7 +1122,7 @@ function mlogUpd(id,patch){const v=mlogGet();const x=v.find(z=>z.i===id);if(x){O
 let failed=(()=>{try{const v=JSON.parse(localStorage.getItem('stk_dmg_fail')||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}})();
 function saveFailed(){try{localStorage.setItem('stk_dmg_fail',JSON.stringify(failed))}catch(e){try{localStorage.setItem('stk_dmg_fail',JSON.stringify(failed.map(o=>({...o,photos:[]}))))}catch(x){}}}
 function paintMine(){
-  const box=$('dMine');if(!box)return;const v=mlogGet();
+  const box=$('dMine');if(!box)return;const v=mlogGet().filter(x=>(x.k||'dmg')===(ONLY_EXP?'exp':(x.k==='ret'?'ret':'dmg')));
   if(!v.length){box.innerHTML='';return}
   const ok=v.filter(x=>x.st==='ok').length,wait=v.filter(x=>x.st==='wait').length,err=v.filter(x=>x.st==='err').length;
   box.innerHTML='<div class="mine"><h3><span>บันทึกจากเครื่องนี้วันนี้ ('+v.length+')</span><span class="st">'+(ok?'<span class="ok">✅ '+ok+'</span> ':'')+(wait?'<span class="wait">⏳ '+wait+'</span> ':'')+(err?'<span class="err">❌ '+err+'</span>':'')+'</span></h3>'+
@@ -1111,13 +1144,13 @@ async function sendOutbox(){
       const r=await gs(KD[o.kind].add,rec,o.photos);
       outbox.shift();saveOutbox();outWait=2000;mlogUpd(o.rec.i,{st:'ok',err:''});
       const L=lists[o.kind].find(x=>x.i===o.rec.i);if(L){L.pending=0;L.img=(r&&r.img)||[];delete L.local}
-      if(tab==='dmg'||tab==='ret')renderDmg();outPaint();
+      if(KD[tab])renderDmg();outPaint();
     }catch(e){
       if(e&&e.code==='api'){ /* ระบบปฏิเสธรายการนี้ — แยกออกไม่ให้ค้างคิว รายการอื่นส่งต่อได้ */
         outbox.shift();saveOutbox();failed.push({...o,err:e.message||''});saveFailed();
         const L=lists[o.kind].find(x=>x.i===o.rec.i);if(L){const k=lists[o.kind].indexOf(L);lists[o.kind].splice(k,1)}
         mlogUpd(o.rec.i,{st:'err',err:'ส่งไม่สำเร็จ: '+(e.message||'ไม่ทราบสาเหตุ')});toast('มี 1 รายการส่งไม่สำเร็จ ดูที่ "บันทึกจากเครื่องนี้วันนี้"',4000);
-        if(tab==='dmg'||tab==='ret')renderDmg();continue}
+        if(KD[tab])renderDmg();continue}
       outBusy=false;outPaint();
       setTimeout(sendOutbox,outWait);outWait=Math.min(outWait*2,60000);return;
     }
@@ -1176,7 +1209,7 @@ function dentHTML(r){
   const K=KD[dk];const th=id=>/^https?:\/\//.test(id)?id:'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w400';
   const tm=new Date(r.t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   return '<div class="dent">'+(r.local?'<img class="ph" src="'+r.local+'" alt="">':'')+(!r.local&&r.img&&r.img[0]?'<img class="ph" src="'+th(r.img[0])+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-big="'+esc(r.img[0])+'">':(r.local?'':'<span class="ph"></span>'))+
-    '<div style="min-width:0"><div class="nm">'+esc(r.nm||r.c)+(r.pending?' <span class="wtag" style="background:var(--warn-soft);color:var(--warn)">⏳ กำลังส่ง</span>':'')+'</div><div class="meta">'+(noWhy()?'':'<span class="wtag">'+esc(r.why)+'</span>')+'<span class="mono">'+esc(r.c)+'</span>'+(dScope==='all'?'<span>'+esc(WH[r.wh]||r.wh)+'</span>':'')+'<span>'+esc(r.n||'')+' · '+tm+'</span>'+(r.date&&r.date!==ymd(new Date(r.t))?'<span class="wtag">ลงวันที่ '+esc(r.date.split("-").reverse().join("/"))+'</span>':'')+'</div>'+
+    '<div style="min-width:0"><div class="nm">'+esc(r.nm||r.c)+(r.pending?' <span class="wtag" style="background:var(--warn-soft);color:var(--warn)">⏳ กำลังส่ง</span>':'')+'</div><div class="meta">'+whyTag(r)+'<span class="mono">'+esc(r.c)+'</span>'+(dScope==='all'?'<span>'+esc(WH[r.wh]||r.wh)+'</span>':'')+'<span>'+esc(r.n||'')+' · '+tm+'</span>'+(r.date&&r.date!==ymd(new Date(r.t))?'<span class="wtag">ลงวันที่ '+esc(r.date.split("-").reverse().join("/"))+'</span>':'')+'</div>'+
     (r.ord?'<div class="meta">เลขคำสั่งซื้อ/แทรค <span class="mono" style="color:var(--ink)">'+esc(r.ord)+'</span></div>':'')+
     '<div class="meta">บริษัท: '+esc(recCo(r))+'</div>'+
     (r.note?'<div class="meta">“'+esc(r.note)+'”</div>':'')+
@@ -1197,7 +1230,7 @@ function renderDmg(){
   $('dXlsx').textContent=dView==='co'?'ส่งออก Excel แยกบริษัท':'ส่งออก Excel';
   $('dFillCo').hidden=!(isAdmin()&&mode==='gas');
   const ag=dmgAgg();const byWhy={};dmgList.forEach(r=>byWhy[r.why]=(byWhy[r.why]||0)+1);
-  $('dStats').innerHTML='<div class="stat"><b>'+dmgList.length+'</b><span>ครั้งที่บันทึก</span></div><div class="stat"><b>'+ag.length+'</b><span>สินค้า (SKU)</span></div>'+(dk==='ret'?'<div class="stat"><b>'+new Set(dmgList.map(r=>r.ord).filter(Boolean)).size+'</b><span>พัสดุ (เลขคำสั่งซื้อ)</span></div>':noWhy()?'<div class="stat"><b>'+new Set(dmgList.map(recCo)).size+'</b><span>บริษัท</span></div>':'<div class="stat"><b style="font-size:15px;line-height:1.5">'+(Object.entries(byWhy).map(([k,v])=>esc(k)+' '+v).join('<br>')||'–')+'</b><span>แยกตาม'+K.whyLabel+'</span></div>');
+  $('dStats').innerHTML='<div class="stat"><b>'+dmgList.length+'</b><span>ครั้งที่บันทึก</span></div><div class="stat"><b>'+ag.length+'</b><span>สินค้า (SKU)</span></div>'+(dk==='ret'?'<div class="stat"><b>'+new Set(dmgList.map(r=>r.ord).filter(Boolean)).size+'</b><span>พัสดุ (เลขคำสั่งซื้อ)</span></div>':KD[dk].exp?'<div class="stat"><b>'+dmgList.filter(r=>{const d=daysTo(r.why);return d!=null&&d<=90}).length+'</b><span>หมดแล้ว/ใกล้หมด (≤90 วัน)</span></div>':noWhy()?'<div class="stat"><b>'+new Set(dmgList.map(recCo)).size+'</b><span>บริษัท</span></div>':'<div class="stat"><b style="font-size:15px;line-height:1.5">'+(Object.entries(byWhy).map(([k,v])=>esc(k)+' '+v).join('<br>')||'–')+'</b><span>แยกตาม'+K.whyLabel+'</span></div>');
   const out=$('dOut');
   if(mode!=='gas'){out.innerHTML='<div class="empty">ดูรีพอตได้เมื่อเปิดผ่านลิงก์เว็บและต่อเน็ต</div>';return}
   if(dLoading&&!dmgList.length){out.innerHTML='<div class="empty">กำลังโหลด…</div>';return}
@@ -1205,7 +1238,7 @@ function renderDmg(){
   if(!dmgList.length){out.innerHTML='<div class="empty">ยังไม่มีสินค้า'+K.label+'ในช่วงนี้<br>สแกนหรือค้นหาสินค้าด้านบนเพื่อบันทึก</div>';return}
   if(dView==='sku'){
     out.innerHTML='<div class="tablewrap"><table class="dsum"><thead><tr><th>สินค้า</th><th>'+K.label+'</th><th class="n">รวม (หน่วยเล็ก)</th></tr></thead><tbody>'+
-      ag.map(a=>'<tr><td><span>'+esc(a.nm||a.c)+'</span><span class="sub mono">'+esc(a.c)+'</span><span class="sub">'+(dScope==='all'?esc(WH[a.wh]||a.wh)+' · ':'')+esc(a.co)+(noWhy()?'':' · '+Object.entries(a.why).map(([k,v])=>esc(k)+' '+fmt(v)).join(' · '))+' · '+a.n+' ครั้ง</span></td>'+
+      ag.map(a=>'<tr><td><span>'+esc(a.nm||a.c)+'</span><span class="sub mono">'+esc(a.c)+'</span><span class="sub">'+(dScope==='all'?esc(WH[a.wh]||a.wh)+' · ':'')+esc(a.co)+(noWhy()?'':' · '+Object.entries(a.why).map(([k,v])=>esc(dispWhy(k))+' '+fmt(v)).join(' · '))+' · '+a.n+' ครั้ง</span></td>'+
         '<td>'+esc(brk(a.c,a.base))+'</td><td class="n"><b>'+fmt(a.base)+'</b> '+esc(a.bu)+'</td></tr>').join('')+'</tbody></table></div>';
     return;
   }
@@ -1238,12 +1271,12 @@ function dmgRowsOut(forFile,list,view){
   const K=KD[dk];list=list||dmgList;view=view||dView;
   if(view==='sku'){
     const h=['คลัง','บริษัท','รหัสสินค้า','ชื่อสินค้า',(dk==='ret'?'รับเข้า':K.label)+' (แยกหน่วย)','รวมหน่วยเล็กสุด','หน่วยเล็กสุด','จำนวนครั้ง'].concat(noWhy()?[]:['แยกตาม'+K.whyLabel]);
-    return [h].concat(dmgAgg(list).map(a=>[dScope==='all'?WH[a.wh]:WH[wh],a.co,a.c,a.nm,brk(a.c,a.base),Math.round(a.base*1000)/1000,a.bu,a.n].concat(noWhy()?[]:[Object.entries(a.why).map(([k,v])=>k+' '+fmt(v)).join(', ')])));
+    return [h].concat(dmgAgg(list).map(a=>[dScope==='all'?WH[a.wh]:WH[wh],a.co,a.c,a.nm,brk(a.c,a.base),Math.round(a.base*1000)/1000,a.bu,a.n].concat(noWhy()?[]:[Object.entries(a.why).map(([k,v])=>dispWhy(k)+' '+fmt(v)).join(', ')])));
   }
   const ph=!K.noPhoto;
   const head=(forFile&&ph?['ตัวอย่างรูป']:[]).concat(['วันที่','เวลา','คลัง','บริษัท'],dk==='ret'?['เลขคำสั่งซื้อ/แทรค']:noWhy()?[]:[K.whyLabel],['รหัสสินค้า','ชื่อสินค้า','จำนวน','หน่วย','รวมหน่วยเล็กสุด','หน่วยเล็กสุด','หมายเหตุ','คนบันทึก'],ph?['รูป 1','รูป 2','รูป 3','รูป 4','รูป 5','รูป 6']:[]);
   return [head].concat(list.map(r=>{const d=new Date(r.t);const im=(r.img||[]).slice(0,6);
-    return (forFile&&ph?[im[0]?'IMG:'+im[0]:'']:[]).concat([r.date,d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),WH[r.wh]||r.wh,recCo(r)],dk==='ret'?[r.ord||'']:noWhy()?[]:[r.why],[r.c,r.nm,r.q,r.u,Math.round((r.base||r.q*r.f)*1000)/1000,r.bu,r.note,r.n],
+    return (forFile&&ph?[im[0]?'IMG:'+im[0]:'']:[]).concat([r.date,d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),WH[r.wh]||r.wh,recCo(r)],dk==='ret'?[r.ord||'']:noWhy()?[]:[dispWhy(r.why)],[r.c,r.nm,r.q,r.u,Math.round((r.base||r.q*r.f)*1000)/1000,r.bu,r.note,r.n],
       (ph?im:[]).map(id=>forFile?'LINK:'+id:(/^https?:\/\//.test(id)?id:'https://drive.google.com/file/d/'+id+'/view')))}));
 }
 function copyRows(rows){
@@ -1294,7 +1327,7 @@ function openWhSheet(after){
   openSheet('<div class="pname" id="sheetTitle">วันนี้นับที่คลังไหน</div><div class="hint"><b>เลือกคลังก่อนเริ่มนับ</b> เปลี่ยนคลังได้ภายหลังจากปุ่มด้านบน</div>'+
     '<div class="units" style="grid-template-columns:1fr">'+WHK.map(k=>'<button class="unit" type="button" data-pickwh="'+k+'" style="text-align:center;padding:16px 6px"><b style="font-size:18px">'+esc(WH[k])+'</b></button>').join('')+'</div>');
 }
-function setWh(w){wh=w;ls.set('stk_wh',w);ls.set('stk_whpick_'+today(),w);paintWh();subscribe();if(tab==='dmg'||tab==='ret')loadDmg()}
+function setWh(w){wh=w;ls.set('stk_wh',w);ls.set('stk_whpick_'+today(),w);paintWh();subscribe();if(KD[tab])loadDmg()}
 WHK.forEach(k=>$('wh'+k).onclick=()=>setWh(k));
 function paintDate(){$('date').textContent=new Date(date+'T00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}
 function rollDay(){if(date!==today()){date=today();paintDate();if(mode!=='init')subscribe()}}
@@ -1302,7 +1335,7 @@ paintDate();
 /* counter name: chosen once per day per device, resets at midnight */
 let counterDay=today();
 function paintCounter(){$('counterTxt').textContent=counter||'เลือกชื่อ';$('counterBtn').classList.toggle('locked',!!counter)}
-function curCounter(){rollDay();if(counterDay!==today()){counterDay=today();counter=ls.get('stk_counter_'+counterDay)||'';paintCounter()}return counter}
+function curCounter(){rollDay();if(counterDay!==today()){counterDay=today();counter=ls.get(CK+counterDay)||'';paintCounter()}return counter}
 function openNameSheet(after,forced){
   if(forced&&sheetState&&sheetState.forced)return;
   if(forced&&!$('scanner').hidden){try{closeScanner()}catch(e){}}
@@ -1319,7 +1352,7 @@ function tryConfirm(n){
 }
 function confirmName(n){
   n=(n||'').trim();if(!n){toast('เลือกหรือพิมพ์ชื่อก่อน');return}
-  counter=n;counterDay=today();ls.set('stk_counter_'+counterDay,n);paintCounter();rememberName(n);
+  counter=n;counterDay=today();ls.set(CK+counterDay,n);paintCounter();rememberName(n);
   const a=sheetState&&sheetState.after;closeSheetQuiet();if(a)a();
   try{$('q').focus()}catch(e){}
   toast('คนนับวันนี้: '+n);
@@ -1327,7 +1360,7 @@ function confirmName(n){
 /* สลับเข้า/ออกโหมดแอดมินได้ตลอด (ใส่ PIN) — ใช้ลงชำรุดย้อนหลัง */
 function openAdminSheet(){
   fromScanner=false;sheetState={adminSw:true};
-  const prev=ls.get('stk_prev_'+today())||'';
+  const prev=ls.get(PK+today())||'';
   openSheet(isAdmin()
     ?'<div class="pname" id="sheetTitle">🔒 โหมดแอดมิน</div><div class="hint">ตอนนี้บันทึกในชื่อแอดมิน เลือกวันที่ย้อนหลังได้ในหน้าบันทึกชำรุด</div>'+(prev?'<button class="save" id="admOut" type="button">กลับเป็น '+esc(prev)+'</button>':'')+'<div class="btnrow"><button class="btn" id="cancelBtn" type="button">ปิด</button></div>'
     :'<div class="pname" id="sheetTitle">เข้าโหมดแอดมิน</div><div class="hint">วันนี้บันทึกในชื่อ <b>'+esc(counter)+'</b> · ใส่ PIN เพื่อสลับเป็นแอดมิน (ลงชำรุดย้อนหลังได้)</div>'+
@@ -1337,8 +1370,8 @@ function openAdminSheet(){
 }
 function adminSwitch(t){
   if(t.closest('#admIn')){const p=$('admPin');if(!p||p.value!==ADMIN_PIN){toast('PIN ไม่ถูกต้อง');if(p){p.value='';p.focus()}return}
-    ls.set('stk_prev_'+today(),counter);counter=ADMIN;counterDay=today();ls.set('stk_counter_'+counterDay,ADMIN);paintCounter();closeSheetQuiet();toast('เข้าโหมดแอดมินแล้ว');if(typeof renderDmg==='function'&&(tab==='dmg'||tab==='ret'))renderDmg();return}
-  if(t.closest('#admOut')){const prev=ls.get('stk_prev_'+today())||'';if(!prev)return;counter=prev;counterDay=today();ls.set('stk_counter_'+counterDay,prev);paintCounter();closeSheetQuiet();toast('กลับเป็น '+prev+' แล้ว');if(tab==='dmg'||tab==='ret')renderDmg()}
+    ls.set(PK+today(),counter);counter=ADMIN;counterDay=today();ls.set(CK+counterDay,ADMIN);paintCounter();closeSheetQuiet();toast('เข้าโหมดแอดมินแล้ว');if(typeof renderDmg==='function'&&(KD[tab]))renderDmg();return}
+  if(t.closest('#admOut')){const prev=ls.get(PK+today())||'';if(!prev)return;counter=prev;counterDay=today();ls.set(CK+counterDay,prev);paintCounter();closeSheetQuiet();toast('กลับเป็น '+prev+' แล้ว');if(KD[tab])renderDmg()}
 }
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='admPin'){e.preventDefault();adminSwitch($('admIn'))}});
 $('counterBtn').onclick=()=>{if(curCounter())openAdminSheet();else{fromScanner=false;openNameSheet(null)}};
@@ -1407,7 +1440,7 @@ $('sheetBody').addEventListener('keydown',e=>{
   if(e.target.id==='nmIn'){e.preventDefault();confirmName(e.target.value)}
   if(e.target.id==='pinIn'){e.preventDefault();tryConfirm(ADMIN)}
 });
-function setTab(t){tab=t;const dt=t==='dmg'||t==='ret';$('tabCount').hidden=t!=='count';$('tabSum').hidden=t!=='sum';$('tabDmg').hidden=!dt;
+function setTab(t){tab=t;const dt=!!KD[t];$('tabCount').hidden=t!=='count';$('tabSum').hidden=t!=='sum';$('tabDmg').hidden=!dt;
   $('tbCount').setAttribute('aria-selected',t==='count');$('tbSum').setAttribute('aria-selected',t==='sum');$('tbDmg').setAttribute('aria-selected',t==='dmg');$('tbRet').setAttribute('aria-selected',t==='ret');
   if(dt){dk=t;$('dq').value='';renderDResults()}
   if(t==='sum')renderSum();if(dt)loadDmg()}
@@ -1415,10 +1448,14 @@ $('tbCount').onclick=()=>setTab('count');$('tbSum').onclick=()=>setTab('sum');$(
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){sumFilter=b.dataset.f;renderSum()}});
 $('sq').addEventListener('input',()=>renderSum());
 if(!WH[wh])wh='CM';paintWh();
-if(ONLY_DMG){wh='CM';ls.set('stk_wh','CM');document.querySelector('.seg[aria-label="คลังสินค้า"]').hidden=true;$('dScope').hidden=true;document.querySelector('.brand').firstChild.textContent='ชำรุด · เชียงใหม่';document.querySelector('#counterBtn .lbl').textContent='คนบันทึก';document.title='บันทึกสินค้าชำรุด';['tbCount','tbSum','tbRet'].forEach(id=>$(id).hidden=true);document.querySelector('nav.tabs').hidden=true;document.body.classList.add('onlydmg');setTab('dmg')}
+if(ONLY_DMG){wh='CM';ls.set('stk_wh','CM');document.querySelector('.seg[aria-label="คลังสินค้า"]').hidden=true;$('dScope').hidden=true;document.querySelector('.brand').firstChild.textContent=ONLY_EXP?'วันหมดอายุ · เชียงใหม่':'ชำรุด · เชียงใหม่';document.querySelector('#counterBtn .lbl').textContent=ONLY_EXP?'คนนับ':'คนบันทึก';document.title=ONLY_EXP?'บันทึกวันหมดอายุ':'บันทึกสินค้าชำรุด';['tbCount','tbSum','tbRet'].forEach(id=>$(id).hidden=true);document.querySelector('nav.tabs').hidden=true;document.body.classList.add('onlydmg');setTab(ONLY_EXP?'exp':'dmg')}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='dDayPick')setDay(e.target.value)});
 init();
-needName();
+/* โหมดวันหมดอายุ: ใส่รหัสเข้า 1 ครั้งต่อวันต่อเครื่อง */
+function expGate(after){const g=document.createElement('div');g.id='expGate';g.innerHTML='<form class="box"><h1>บันทึกวันหมดอายุ</h1><div class="hint">ใส่รหัสเข้าใช้งาน</div><input id="expPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="รหัสเข้าใช้งาน"><button type="submit">เข้าใช้งาน</button></form>';document.body.appendChild(g);
+  const i=g.querySelector('#expPin');setTimeout(()=>i.focus(),50);
+  g.querySelector('form').onsubmit=ev=>{ev.preventDefault();if(i.value!==ADMIN_PIN){toast('รหัสไม่ถูกต้อง');i.value='';i.focus();return}ls.set('stk_exp_ok_'+today(),'1');g.remove();after()}}
+if(ONLY_EXP&&ls.get('stk_exp_ok_'+today())!=='1')expGate(()=>needName());else needName();
 setTimeout(sendOutbox,800);paintMine();
 </script>
 
