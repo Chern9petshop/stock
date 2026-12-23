@@ -126,7 +126,7 @@ function render(){
   const an=$('ani').value,q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),g=$('g').value,b=$('b').value,co=$('co').value,oi=$('imgF').value;
   const L=P.filter(p=>(!an||p.a===an)&&(!co||p.co===co)&&(!g||p.g===g)&&(!b||brandKey(p.br)===b)&&(!oi||(oi==='has'?!!imgOf(p):!imgOf(p)))&&q.every(t=>p.key.includes(t)))
     .sort((a,b)=>aRank(a.a)-aRank(b.a)||coRank.get(a.co)-coRank.get(b.co)||brFirst.get(a.co+'|'+a.br.toLowerCase())-brFirst.get(b.co+'|'+b.br.toLowerCase())||a.i-b.i);
-  $('cnt').textContent=L.length.toLocaleString('th-TH')+' รายการ · มีรูป '+L.filter(p=>imgOf(p)).length.toLocaleString('th-TH');
+  $('cnt').textContent=L.length.toLocaleString('th-TH')+' รายการ'+(VIEW?'':' · มีรูป '+L.filter(p=>imgOf(p)).length.toLocaleString('th-TH'));
   let h='',ca=null,cc=null,cb=null,open=false;
   const close=()=>{if(open){h+='</div>';open=false}};
   for(const p of L){
@@ -147,8 +147,8 @@ $('g').addEventListener('change',()=>{fillBrands();render()});
 $('co').addEventListener('change',()=>{fillBrands();render()});
 $('ani').addEventListener('change',()=>{fillBrands();render()});
 ['b','imgF','showBar'].forEach(id=>$(id).addEventListener('change',render));
-function paintAdm(){document.body.classList.toggle('adm',ADM);$('admBtn').textContent=ADM?'✅ โหมดเพิ่มรูป (ออก)':'🔒 เพิ่มรูป'}
-if(VIEW){$('admBtn').remove()}else
+function paintAdm(){document.body.classList.toggle('adm',ADM);if(!$('admBtn'))return;$('admBtn').textContent=ADM?'✅ โหมดเพิ่มรูป (ออก)':'🔒 เพิ่มรูป'}
+if(VIEW){$('admBtn').remove();$('imgF').hidden=true;document.title='แคตตาล็อกสินค้า Chern9 Pet Shop'}else
 $('admBtn').addEventListener('click',()=>{
   if(ADM){ADM=false;try{sessionStorage.removeItem('cat_adm')}catch(e){}paintAdm();render();return}
   const pin=prompt('ใส่ PIN แอดมินเพื่อเพิ่มรูป');if(pin===null)return;
