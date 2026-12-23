@@ -99,7 +99,9 @@ const P=D.map(([c,n,g,s,br,img,us,co],i)=>({i,c,n,g,s,br,img,us,co,a:animalOf(n,
 const aRank=a=>ANI.indexOf(a);
 const NOCO='ไม่ระบุบริษัท';
 let OVR={};try{OVR=JSON.parse(localStorage.getItem('cat_ovr')||'{}')}catch(e){}
-let ADM=false;try{ADM=sessionStorage.getItem('cat_adm')==='1'}catch(e){}
+/* ?view = แคตตาล็อกแบบดูอย่างเดียว ไม่มีปุ่มเพิ่มรูป */
+const VIEW=/[?&]view\b/.test(location.search);
+let ADM=false;if(!VIEW)try{ADM=sessionStorage.getItem('cat_adm')==='1'}catch(e){}
 const driveUrl=id=>/^https?:/.test(id)?id:'https://lh3.googleusercontent.com/d/'+id+'=w600';
 const imgOf=p=>OVR[p.c]?driveUrl(OVR[p.c]):p.img;
 function gs(fn,...args){return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args}),redirect:'follow'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)throw new Error(j&&j.error||'api');return j.result})}
@@ -146,6 +148,7 @@ $('co').addEventListener('change',()=>{fillBrands();render()});
 $('ani').addEventListener('change',()=>{fillBrands();render()});
 ['b','imgF','showBar'].forEach(id=>$(id).addEventListener('change',render));
 function paintAdm(){document.body.classList.toggle('adm',ADM);$('admBtn').textContent=ADM?'✅ โหมดเพิ่มรูป (ออก)':'🔒 เพิ่มรูป'}
+if(VIEW){$('admBtn').remove()}else
 $('admBtn').addEventListener('click',()=>{
   if(ADM){ADM=false;try{sessionStorage.removeItem('cat_adm')}catch(e){}paintAdm();render();return}
   const pin=prompt('ใส่ PIN แอดมินเพื่อเพิ่มรูป');if(pin===null)return;
