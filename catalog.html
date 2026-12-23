@@ -42,7 +42,13 @@ h3.brand span{color:var(--muted);font-weight:400;font-size:12px}
 .u{font-size:11px;color:var(--muted);line-height:1.35}
 .u b{color:var(--ink);font-weight:600}
 .empty{padding:40px;text-align:center;color:var(--muted)}
+/* ลายน้ำโลโก้ร้าน */
+.wm{position:fixed;inset:0;pointer-events:none;z-index:40;background:url(img/logo.png) center/min(62vw,440px) no-repeat;opacity:.07;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.barlogo{height:34px;width:34px;object-fit:contain;vertical-align:middle;margin-right:6px}
+.covlogo{display:block;width:60mm;height:60mm;object-fit:contain;margin:0 auto 8mm}
 @media print{
+  .wm{background-size:120mm;opacity:.08}
+  .cover{padding-top:35mm!important}
   .cam,.toast{display:none!important}
   @page{size:A4;margin:10mm}
   body{background:#fff;font-size:10pt}
@@ -65,7 +71,7 @@ h3.brand span{color:var(--muted);font-weight:400;font-size:12px}
 </head>
 <body>
 <div class="bar">
-  <h1>แคตตาล็อกสินค้า</h1>
+  <h1><img class="barlogo" src="img/logo.png" alt="">แคตตาล็อกสินค้า</h1>
   <input id="q" type="search" placeholder="ค้นหา ชื่อ / รหัส / แบรนด์ / บาร์โค้ด">
   <select id="ani"><option value="">แมว + สุนัข + อื่นๆ</option><option>แมว</option><option>สุนัข</option><option>สัตว์อื่น</option><option>ทั่วไป</option></select>
   <select id="co"><option value="">ทุกบริษัท</option></select>
@@ -77,8 +83,9 @@ h3.brand span{color:var(--muted);font-weight:400;font-size:12px}
   <span class="count" id="cnt"></span>
   <button class="btn" id="pdf" type="button">บันทึกเป็น PDF</button>
 </div>
+<div class="wm" aria-hidden="true"></div>
 <main>
-  <div class="cover"><h1>แคตตาล็อกสินค้า</h1><p id="covSub"></p><p id="covDate"></p></div>
+  <div class="cover"><img class="covlogo" src="img/logo.png" alt="Chern9 Pet Shop"><h1>แคตตาล็อกสินค้า</h1><p id="covSub"></p><p id="covDate"></p></div>
   <div id="out"></div>
 </main>
 <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
