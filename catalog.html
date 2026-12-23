@@ -5,106 +5,169 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>แคตตาล็อกสินค้า Chern9</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1a1f1c;--muted:#6b726e;--line:#e3e6e4;--bg:#f6f7f6;--card:#fff;--accent:#11634F;--accent-soft:#e3f1ec}
+:root{--ink:#3E2A1E;--brown:#4A3324;--cocoa:#7A5640;--caramel:#C98A5B;--caramel-d:#A86A3D;--muted:#8A7565;--line:#EADCCB;--bg:#FAF4EC;--sand:#F3E7D8;--card:#fff;--blush:#EF7F7F;--new:#E8590C;--accent:#4A3324;--accent-soft:#F3E7D8;--shadow:0 1px 2px rgba(74,51,36,.06),0 4px 14px rgba(74,51,36,.08)}
 *{box-sizing:border-box}
+html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Sarabun,system-ui,sans-serif;font-size:14px}
-.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.bar h1{font-size:17px;margin:0 8px 0 0}
-.bar input[type=search]{flex:1;min-width:180px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
-.bar select{padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
-.bar label{display:flex;gap:4px;align-items:center;color:var(--muted)}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
-.count{color:var(--muted);font-size:13px}
-.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
-.ph{position:relative}
-.cam{position:absolute;right:6px;bottom:6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:6px 10px;font:inherit;font-size:12px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer}
+h1,h2,h3,.btn,.chip{font-family:Prompt,Sarabun,system-ui,sans-serif}
+/* หัวเว็บ */
+.hero{background:radial-gradient(120% 140% at 85% 0%,#F6E3CF 0%,#FAF4EC 55%),var(--bg);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;bottom:-50px;width:240px;height:240px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='%23C98A5B' opacity='.16'%3E%3Cellipse cx='32' cy='42' rx='14' ry='12'/%3E%3Cellipse cx='14' cy='26' rx='6' ry='8'/%3E%3Cellipse cx='26' cy='16' rx='6' ry='8'/%3E%3Cellipse cx='40' cy='16' rx='6' ry='8'/%3E%3Cellipse cx='51' cy='26' rx='6' ry='8'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-18deg)}
+.hero-in{max-width:1140px;margin:0 auto;padding:18px 16px 16px;display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+.hero img{width:86px;height:86px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 6px rgba(74,51,36,.15))}
+.hero h1{margin:0;font-size:26px;line-height:1.15;color:var(--brown);letter-spacing:.2px}
+.hero p{margin:4px 0 0;color:var(--cocoa);font-size:14px}
+.hero .line{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:#06C755;color:#fff;text-decoration:none;font-family:Prompt,Sarabun,sans-serif;font-weight:600;padding:10px 16px;border-radius:999px;box-shadow:var(--shadow);white-space:nowrap}
+.hero .line svg{width:20px;height:20px}
+@media (max-width:640px){.hero-in{padding:14px 16px 12px;gap:12px;flex-wrap:wrap}.hero img{width:62px;height:62px}.hero h1{font-size:21px}.hero p{font-size:13px}.hero .line{margin-left:0;padding:8px 14px;font-size:14px}}
+/* แถบค้นหา */
+.bar{position:sticky;top:0;z-index:5;background:rgba(250,244,236,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1140px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.srch{flex:1 1 260px;position:relative;display:flex}
+.srch svg{position:absolute;left:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--muted)}
+.srch input{width:100%;padding:10px 14px 10px 38px;border:1px solid var(--line);border-radius:999px;font:inherit;font-size:15px;background:#fff;color:var(--ink);outline:none}
+.srch input:focus{border-color:var(--caramel);box-shadow:0 0 0 3px rgba(201,138,91,.18)}
+.bar select{padding:9px 30px 9px 12px;border:1px solid var(--line);border-radius:999px;font:inherit;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%237A5640'%3E%3Cpath d='M5 7l5 6 5-6z'/%3E%3C/svg%3E") right 10px center/12px no-repeat;-webkit-appearance:none;appearance:none;color:var(--ink);max-width:100%}
+.bar label{display:flex;gap:5px;align-items:center;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.chip{border:1px solid var(--line);background:#fff;color:var(--cocoa);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--caramel)}
+.chip[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:#fff}
+.chip.newc[aria-pressed="true"]{background:var(--new);border-color:var(--new)}
+.btn{background:var(--brown);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--cocoa)}
+.btn.ghost{background:#fff;color:var(--brown);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--caramel)}
+.count{color:var(--muted);font-size:13px;margin-left:auto}
+.cam{position:absolute;right:6px;bottom:6px;background:var(--brown);color:#fff;border:0;border-radius:999px;padding:6px 10px;font:inherit;font-size:12px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer;z-index:3}
 .cam[disabled]{opacity:.6}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1a1f1c;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:20}
-body.adm .bar{background:#fff8e6}
-main{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--brown);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:120}
+body.adm .bar{background:#FFF3D6}
+main{max-width:1140px;margin:0 auto;padding:8px 16px 40px;position:relative}
 .cover{display:none}
-h2.ani{font-size:24px;margin:26px 0 4px;padding:8px 12px;border-radius:10px;background:var(--accent);color:#fff;display:flex;gap:10px;align-items:baseline}
-h2.ani span{font-size:13px;font-weight:400;opacity:.85}
-h2.grp{font-size:20px;margin:22px 0 6px;padding-bottom:4px;border-bottom:3px solid var(--accent)}
-h3.brand{font-size:15px;margin:14px 0 8px;color:var(--accent);display:flex;gap:8px;align-items:baseline}
-h2.grp .sub2{font-size:12px;color:var(--muted);font-weight:400;margin-left:8px}
-h3.brand span{color:var(--muted);font-weight:400;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.ph{position:relative}.newb{position:absolute;top:6px;left:6px;background:#E8590C;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;z-index:2}
-#newBtn[aria-pressed="true"]{background:#E8590C;border-color:#E8590C;color:#fff}
-#newPop{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
-#newPop .box{background:var(--card,#fff);border-radius:16px;max-width:720px;width:100%;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-#newPop header{padding:16px 18px 8px;display:flex;align-items:center;gap:10px}
-#newPop header img{width:44px;height:44px;object-fit:contain}
-#newPop h2{margin:0;font-size:20px}
-#newPop header span{color:var(--muted);font-size:13px}
-#newPop .list{flex:1 1 auto;min-height:0;overflow:auto;padding:8px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));grid-auto-rows:max-content;align-content:start;gap:10px}
-#newPop .it .im .no{color:#999;font-size:12px}
-#newPop .it{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px;background:#fff}
-#newPop .it .im{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:#fff}
-#newPop .it img{width:100%;height:100%;object-fit:contain}
-#newPop .it div.t{padding:6px 8px;line-height:1.35;color:#222}
-#newPop footer{padding:12px 18px 16px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-@media print{#newPop,.newb,#newBtn{display:none!important}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}
-.ph{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+/* หัวข้อ */
+h2.ani{font-size:22px;margin:28px 0 6px;padding:14px 18px;border-radius:16px;background:linear-gradient(110deg,var(--brown) 0%,var(--cocoa) 70%,var(--caramel) 140%);color:#fff;display:flex;gap:10px;align-items:baseline;box-shadow:var(--shadow)}
+h2.ani span{font-size:13px;font-weight:400;opacity:.85;font-family:Sarabun,sans-serif}
+h2.grp{font-size:19px;margin:26px 0 4px;color:var(--brown);display:flex;align-items:center;gap:10px}
+h2.grp::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--caramel);flex:none}
+h2.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+h2.grp .sub2{font-size:12px;color:var(--muted);font-weight:400;font-family:Sarabun,sans-serif;order:1}
+h3.brand{font-size:14px;margin:14px 0 10px;display:flex;gap:8px;align-items:center}
+h3.brand{color:var(--cocoa)}
+h3.brand::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--caramel)}
+h3.brand span{color:var(--muted);font-weight:400;font-size:12px;font-family:Sarabun,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px}
+@media (max-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+/* การ์ดสินค้า */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;break-inside:avoid;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+@media (hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(74,51,36,.08),0 12px 26px rgba(74,51,36,.14)}}
+.ph{position:relative;aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;padding:8px}
 .ph img{width:100%;height:100%;object-fit:contain}
-.ph .no{color:#b8bdba;font-size:12px}
-.info{padding:7px 9px 9px;display:flex;flex-direction:column;gap:3px}
-.nm{font-weight:600;font-size:13px;line-height:1.3}
-.code{font-family:ui-monospace,Menlo,monospace;font-size:11px;background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:1px 5px;align-self:flex-start}
-.u{font-size:11px;color:var(--muted);line-height:1.35}
-.u b{color:var(--ink);font-weight:600}
-.empty{padding:40px;text-align:center;color:var(--muted)}
+.ph .no{color:#C9B8A6;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ph .no::before{content:"";width:46px;height:46px;background:url(img/logo.png) center/contain no-repeat;opacity:.25;filter:grayscale(1)}
+.newb{position:absolute;top:8px;left:8px;background:var(--new);color:#fff;font-family:Prompt,sans-serif;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;z-index:2;box-shadow:0 2px 6px rgba(232,89,12,.35)}
+.info{padding:9px 11px 12px;display:flex;flex-direction:column;gap:4px;border-top:1px solid #F4EBDF;flex:1}
+.nm{font-weight:600;font-size:13.5px;line-height:1.35;color:var(--brown)}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;background:var(--sand);color:var(--cocoa);border-radius:6px;padding:1px 6px;align-self:flex-start}
+.u{font-size:11.5px;color:var(--muted);line-height:1.4}
+.u b{color:var(--cocoa);font-weight:600}
+.empty{padding:60px 20px;text-align:center;color:var(--muted);font-size:15px}
+/* ท้ายเว็บ */
+.foot{max-width:1140px;margin:0 auto;padding:22px 16px 40px;color:var(--muted);text-align:center;font-size:13px}
+.foot img{width:54px;height:54px;object-fit:contain;display:block;margin:0 auto 6px;opacity:.9}
+.foot a{color:var(--caramel-d);font-weight:600;text-decoration:none}
+/* ป๊อปอัพสินค้าใหม่ */
+#newPop{position:fixed;inset:0;z-index:100;background:rgba(43,28,19,.55);display:flex;align-items:center;justify-content:center;padding:16px;animation:fd .2s ease}
+@keyframes fd{from{opacity:0}}@keyframes up{from{transform:translateY(14px);opacity:0}}
+#newPop .box{background:var(--bg);border-radius:22px;max-width:760px;width:100%;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.35);animation:up .25s ease}
+#newPop header{flex:none;padding:18px 20px 12px;display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,var(--brown),var(--cocoa));color:#fff}
+#newPop header img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+#newPop h2{margin:0;font-size:21px}
+#newPop header span{color:#F3E2CF;font-size:13px}
+#newPop .list{flex:1 1 auto;min-height:0;overflow:auto;padding:14px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));grid-auto-rows:max-content;align-content:start;gap:12px}
+#newPop .it{border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:12px;background:#fff;box-shadow:var(--shadow)}
+#newPop .it .im{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:#fff;padding:6px}
+#newPop .it img{width:100%;height:100%;object-fit:contain}
+#newPop .it .im .no{color:#C9B8A6;font-size:12px}
+#newPop .it div.t{padding:6px 9px 9px;line-height:1.35;color:var(--brown);font-weight:600}
+@media (max-width:640px){#newPop .list{grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px}#newPop .it div.t{font-size:11px;padding:5px 6px 7px}#newPop h2{font-size:18px}}
+#newPop footer{padding:12px 20px 16px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line)}
+/* ธีมคริสต์มาส (1 ธ.ค. – 6 ม.ค.) */
+#newPop.xmas .box{position:relative;overflow:visible;border:3px solid #fff;outline:6px solid #B3261E;outline-offset:0}
+#newPop.xmas header{flex:none;background:linear-gradient(110deg,#B3261E,#7A1712 70%,#1F5C3A 140%);padding-top:34px;padding-bottom:14px;border-radius:19px 19px 0 0;position:relative;overflow:hidden}
+#newPop.xmas header::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 1.2px,transparent 1.6px) 0 0/22px 22px;opacity:.25;pointer-events:none}
+#newPop.xmas .box{border-radius:22px}
+#newPop.xmas .snowcap{position:absolute;left:-12px;right:-12px;top:-20px;height:44px;z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 44' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 30 Q8 8 30 14 Q44 0 66 12 Q80 4 96 14 Q114 2 136 16 Q150 6 170 13 Q188 0 210 15 Q226 5 244 12 Q262 0 284 14 Q300 4 318 12 Q336 0 356 15 Q372 6 386 12 Q398 8 400 22 L400 30 Q392 40 380 34 Q372 44 360 36 Q346 42 336 34 Q326 40 312 34 Q300 42 290 34 Q276 40 262 33 Q250 41 236 34 Q222 40 210 33 Q196 42 184 35 Q170 40 158 33 Q146 41 132 34 Q118 40 106 33 Q94 42 82 35 Q70 40 58 33 Q44 41 32 34 Q18 40 8 34 Q0 38 0 30Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(80,110,140,.25))}
+#newPop.xmas .snowfoot{position:absolute;left:-10px;bottom:-14px;width:120px;height:30px;z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30'%3E%3Cpath fill='%23fff' d='M0 20 Q10 4 28 12 Q40 0 58 10 Q74 2 88 14 Q104 8 120 22 Q110 30 90 26 Q70 30 50 26 Q28 30 10 27Z'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(80,110,140,.25))}
+#newPop.xmas .snowfoot.r{left:auto;right:-10px;transform:scaleX(-1)}
+#newPop.xmas footer .btn:not(.ghost){background:#B3261E}
+#newPop.xmas footer .btn:not(.ghost):hover{background:#8E1D17}
+#newPop.xmas .deco{position:absolute;right:18px;top:20px;font-size:30px;z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+#newPop .flakes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#newPop .flakes i{position:absolute;top:-12px;background:#fff;border-radius:50%;opacity:.9;animation:snow linear infinite;box-shadow:0 0 4px rgba(255,255,255,.8)}
+@keyframes snow{to{transform:translate3d(var(--dx),105vh,0)}}
+#newPop .box{z-index:1}
+@media (prefers-reduced-motion:reduce){#newPop .flakes{display:none}}
 /* ลายน้ำโลโก้ร้าน */
-.wm{position:fixed;inset:0;pointer-events:none;z-index:40;background:url(img/logo.png) center/min(62vw,440px) no-repeat;opacity:.07;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.barlogo{height:34px;width:34px;object-fit:contain;vertical-align:middle;margin-right:6px}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:40;background:url(img/logo.png) center/min(62vw,440px) no-repeat;opacity:.06;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .covlogo{display:block;width:60mm;height:60mm;object-fit:contain;margin:0 auto 8mm}
 @media print{
+  #newPop,.newb,.hero,.foot,.chips{display:none!important}
   .wm{background-size:120mm;opacity:.08}
-  .cover{padding-top:35mm!important}
   .cam,.toast{display:none!important}
   @page{size:A4;margin:10mm}
   body{background:#fff;font-size:10pt}
   .bar{display:none}
   main{max-width:none;padding:0}
-  .cover{display:block;text-align:center;padding:60mm 0 0;break-after:page}
-  .cover h1{font-size:30pt;margin:0 0 6mm}
+  .cover{display:block;text-align:center;padding:35mm 0 0;break-after:page}
+  .cover h1{font-size:30pt;margin:0 0 6mm;color:var(--brown)}
   .cover p{color:var(--muted);font-size:12pt;margin:2mm 0}
   h2.grp{break-before:page;margin-top:0}
-  h2.ani{break-before:page}
+  h2.ani{break-before:page;box-shadow:none}
   h2.ani:first-of-type{break-before:auto}
   h2.ani+h2.grp{break-before:auto}
   h3.brand{break-after:avoid}
   .grid{grid-template-columns:repeat(5,1fr);gap:2.5mm}
-  .card{border-radius:2mm}
+  .card{border-radius:2.5mm;box-shadow:none;transform:none!important}
   .nm{font-size:8.5pt}.u{font-size:7.5pt}.code{font-size:7pt}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
 <body>
-<div class="bar">
-  <h1><img class="barlogo" src="img/logo.png" alt="">แคตตาล็อกสินค้า</h1>
-  <input id="q" type="search" placeholder="ค้นหา ชื่อ / รหัส / แบรนด์ / บาร์โค้ด">
-  <select id="ani"><option value="">แมว + สุนัข + อื่นๆ</option><option>แมว</option><option>สุนัข</option><option>สัตว์อื่น</option><option>ทั่วไป</option></select>
-  <select id="co"><option value="">ทุกบริษัท</option></select>
-  <select id="g"><option value="">ทุกหมวด</option></select>
-  <select id="b"><option value="">ทุกแบรนด์</option></select>
-  <select id="imgF"><option value="">ทุกรายการ</option><option value="has">เฉพาะที่มีรูป</option><option value="no">เฉพาะที่ยังไม่มีรูป</option></select>
+<header class="hero"><div class="hero-in">
+  <img src="img/logo.png" alt="Chern9 Pet Shop">
+  <div><h1>แคตตาล็อกสินค้า</h1><p>Chern9 Pet Shop · อาหารและอุปกรณ์สัตว์เลี้ยง · เชียงใหม่</p></div>
+  <a class="line" href="https://line.me/R/ti/p/@chern9petshop" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.6 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>สั่งซื้อ / สอบถาม LINE</a>
+</div></header>
+<div class="bar"><div class="bar-in">
+  <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="ค้นหาสินค้า ชื่อ / แบรนด์ / รหัส / บาร์โค้ด" aria-label="ค้นหาสินค้า"></label>
+  <select id="ani" hidden><option value="">แมว + สุนัข + อื่นๆ</option><option>แมว</option><option>สุนัข</option><option>สัตว์อื่น</option><option>ทั่วไป</option></select>
+  <select id="co" aria-label="บริษัท"><option value="">ทุกบริษัท</option></select>
+  <select id="g" aria-label="หมวด"><option value="">ทุกหมวด</option></select>
+  <select id="b" aria-label="แบรนด์"><option value="">ทุกแบรนด์</option></select>
+  <select id="imgF" aria-label="รูป"><option value="">ทุกรายการ</option><option value="has">เฉพาะที่มีรูป</option><option value="no">เฉพาะที่ยังไม่มีรูป</option></select>
   <button class="btn ghost" id="admBtn" type="button">🔒 เพิ่มรูป</button>
-  <button class="btn ghost" id="newBtn" type="button" aria-pressed="false">🆕 สินค้าใหม่</button>
-  <label><input type="checkbox" id="showBar" checked> แสดงบาร์โค้ด</label>
-  <span class="count" id="cnt"></span>
-  <button class="btn" id="pdf" type="button">บันทึกเป็น PDF</button>
-</div>
+  <div class="chips" role="group" aria-label="ประเภทสัตว์">
+    <button class="chip" type="button" data-ani="" aria-pressed="true">ทั้งหมด</button>
+    <button class="chip" type="button" data-ani="แมว" aria-pressed="false">🐱 แมว</button>
+    <button class="chip" type="button" data-ani="สุนัข" aria-pressed="false">🐶 สุนัข</button>
+    <button class="chip" type="button" data-ani="สัตว์อื่น" aria-pressed="false">🐟 สัตว์อื่น</button>
+    <button class="chip" type="button" data-ani="ทั่วไป" aria-pressed="false">🧴 ทั่วไป</button>
+    <button class="chip newc" id="newBtn" type="button" aria-pressed="false">🆕 สินค้าใหม่</button>
+    <span class="count" id="cnt"></span>
+    <label><input type="checkbox" id="showBar" checked> บาร์โค้ด</label>
+    <button class="btn" id="pdf" type="button">บันทึกเป็น PDF</button>
+  </div>
+</div></div>
 <div class="wm" aria-hidden="true"></div>
 <main>
   <div class="cover"><img class="covlogo" src="img/logo.png" alt="Chern9 Pet Shop"><h1>แคตตาล็อกสินค้า</h1><p id="covSub"></p><p id="covDate"></p></div>
   <div id="out"></div>
 </main>
+<footer class="foot"><img src="img/logo.png" alt="">Chern9 Pet Shop · เชียงใหม่<br>สนใจสินค้า สอบถามราคาและสั่งซื้อได้ที่ LINE <a href="https://line.me/R/ti/p/@chern9petshop" target="_blank" rel="noopener">@chern9petshop</a></footer>
 <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
 <script>
 const API_URL='https://script.google.com/macros/s/AKfycbzhlHY_oBr0hpxstPkYw1EeqbtXLFSP8z1WON8FjxCaOKa77lv8V5mTCkWpxxfwJJru/exec';const ADMIN_PIN='9999';
@@ -152,9 +215,8 @@ const NEWDAYS=30,todayS=new Date(Date.now()+7*36e5).toISOString().slice(0,10),cu
 const isNew=p=>(NEWAT[p.c]||'')>=cutS;let NEWONLY=false;
 function showNewPop(force){const L=P.filter(isNew).sort((a,b)=>(!!imgOf(b))-(!!imgOf(a))||(NEWAT[b.c]).localeCompare(NEWAT[a.c])||a.i-b.i);if(!L.length){if(force)toast('ช่วงนี้ยังไม่มีสินค้าใหม่');return}
   const last=L.reduce((m,p)=>NEWAT[p.c]>m?NEWAT[p.c]:m,'');let seen='';try{seen=localStorage.getItem('cat_new_seen')||''}catch(e){}
-  if(!force&&seen>=last)return;
-  const d=document.createElement('div');d.id='newPop';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','สินค้าใหม่');
-  d.innerHTML='<div class="box"><header><img src="img/logo.png" alt=""><div><h2>🆕 สินค้าใหม่</h2><span>'+L.length+' รายการ ในช่วง '+NEWDAYS+' วันที่ผ่านมา</span></div></header><div class="list">'+
+  const d=document.createElement('div');d.id='newPop';const md=new Date(Date.now()+7*36e5),XMAS=md.getUTCMonth()===11||(md.getUTCMonth()===0&&md.getUTCDate()<=6);if(XMAS)d.className='xmas';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','สินค้าใหม่');
+  d.innerHTML=(XMAS?'<div class="flakes" aria-hidden="true">'+Array.from({length:48},()=>{const s=3+Math.random()*6;return '<i style="left:'+(Math.random()*100)+'%;width:'+s+'px;height:'+s+'px;--dx:'+(Math.random()*80-40)+'px;animation-duration:'+(6+Math.random()*8)+'s;animation-delay:-'+(Math.random()*12)+'s;opacity:'+(.5+Math.random()*.5)+'"></i>'}).join('')+'</div>':'')+'<div class="box">'+(XMAS?'<span class="snowcap"></span><span class="snowfoot"></span><span class="snowfoot r"></span><span class="deco" aria-hidden="true">🎄</span>':'')+'<header><img src="img/logo.png" alt=""><div><h2>'+(XMAS?'🎅 สินค้าใหม่ส่งท้ายปี':'🆕 สินค้าใหม่')+'</h2><span>'+L.length+' รายการ ในช่วง '+NEWDAYS+' วันที่ผ่านมา</span></div></header><div class="list">'+
     L.slice(0,60).map(p=>{const im=imgOf(p);return '<div class="it"><div class="im">'+(im?'<img src="'+esc(im)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="no">ไม่มีรูป</span>')+'</div><div class="t">'+esc(p.n)+'</div></div>'}).join('')+
     '</div><footer><button class="btn ghost" type="button" data-x="close">ปิด</button><button class="btn" type="button" data-x="all">ดูสินค้าใหม่ทั้งหมด</button></footer></div>';
   const close=()=>{d.remove();try{localStorage.setItem('cat_new_seen',last)}catch(e){}};
@@ -186,6 +248,7 @@ let t;$('q').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(render,1
 $('g').addEventListener('change',()=>{fillBrands();render()});
 $('co').addEventListener('change',()=>{fillBrands();render()});
 $('ani').addEventListener('change',()=>{fillBrands();render()});
+document.querySelectorAll('[data-ani]').forEach(c=>c.addEventListener('click',()=>{$('ani').value=c.dataset.ani;document.querySelectorAll('[data-ani]').forEach(x=>x.setAttribute('aria-pressed',x===c));fillBrands();render()}));
 $('newBtn').addEventListener('click',()=>setNew(!NEWONLY));
 setTimeout(()=>showNewPop(false),600);
 ['b','imgF','showBar'].forEach(id=>$(id).addEventListener('change',render));
